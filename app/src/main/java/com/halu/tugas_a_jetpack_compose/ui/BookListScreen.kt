@@ -25,7 +25,9 @@ fun BookListScreen(
     favoriteIds: Set<String>,
     onQueryChange: (String) -> Unit,
     onBookClick: (String) -> Unit,
-    onToggleFavorite: (String) -> Unit
+    onlyAvailable: Boolean,
+    onToggleFavorite: (String) -> Unit,
+    onToggleAvailability: () -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -39,6 +41,15 @@ fun BookListScreen(
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+        Button(
+            onClick = onToggleAvailability,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                if (onlyAvailable) "Tampilkan Semua Buku"
+                else "Tampilkan Buku Tersedia"
+            )
+        }
         Text("${books.size} buku ditemukan")
         if (books.isEmpty()) {
             Text("Tidak ada buku yang sesuai pencarian.")
